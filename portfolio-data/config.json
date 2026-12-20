@@ -1,7 +1,16 @@
 {
   "linkedinUrl": "https://www.linkedin.com/in/shiv-p-kumar-008003198/",
-  "activeResumeId": null,
-  "resumeHistory": [],
+  "activeResumeId": "1797763158214-d5f60b70",
+  "resumeHistory": [
+    {
+      "id": "1797763158214-d5f60b70",
+      "filename": "skRes.pdf",
+      "size": 1335309,
+      "path": "portfolio-data/resumes/1797763158214-d5f60b70-skRes.pdf",
+      "sha": "608ceb0fcc0e38fa5875134d26bf33bf544c236a",
+      "uploadedAt": "2026-12-20T10:39:20.120Z"
+    }
+  ],
   "projects": [
     {
       "id": "proj-1797761830840-4706c7",
@@ -147,5 +156,5 @@
       "updatedAt": "2026-01-01T00:00:00.000Z"
     }
   ],
-  "updatedAt": "2026-12-20T10:30:09.821Z"
+  "updatedAt": "2026-12-20T10:39:20.344Z"
 }
