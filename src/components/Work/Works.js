@@ -4,7 +4,7 @@ import {
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import { FaComment, FaBuilding, FaLaptopCode, FaChalkboardTeacher, FaBriefcase } from "react-icons/fa";
+import { FaBuilding, FaLaptopCode, FaChalkboardTeacher, FaBriefcase } from "react-icons/fa";
 import "./works.css";
 
 const Works = () => {

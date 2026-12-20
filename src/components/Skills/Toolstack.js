@@ -3,9 +3,6 @@ import { Col, Row } from "react-bootstrap";
 import {
   SiVisualstudiocode,
   SiPostman,
-  SiSlack,
-  SiVercel,
-  SiMacos,
 } from "react-icons/si";
 import { SiAndroidstudio } from "react-icons/si";
 import { SiEclipseide } from "react-icons/si";

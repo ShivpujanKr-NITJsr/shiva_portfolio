@@ -2,17 +2,12 @@ import React, { useState, useEffect } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-import { AiOutlineHome, AiOutlineFundProjectionScreen, AiOutlineUser } from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
-import { ImBlog } from "react-icons/im";
-import { FaBriefcase, FaUser } from 'react-icons/fa'; // Importing icons from Font Awesome
-import { FaCode, FaFileAlt, FaEnvelope } from 'react-icons/fa';
+import { FaBriefcase, FaUser, FaCode, FaFileAlt, FaEnvelope } from 'react-icons/fa';
 
 import { usePortfolioConfig } from "../../context/PortfolioConfigContext";
 import Logo from "../SKLogo/logo";
 
 import "./navbar.css"
-import { svgDataUrl } from "../SKLogo/logoImg";
 
 // import "../../style.css"
 
@@ -37,19 +32,15 @@ function NavBar() {
     }
   };
 
-  const scrollHandler = () => {
-    const isScrolled = window.scrollY > 100;
-    if (isScrolled !== scrolled) {
-      setScrolled(isScrolled);
-    }
-  };
-
   useEffect(() => {
+    const scrollHandler = () => {
+      setScrolled(window.scrollY > 100);
+    };
     window.addEventListener('scroll', scrollHandler);
     return () => {
       window.removeEventListener('scroll', scrollHandler);
     };
-  }, [scrolled]);
+  }, []);
 
   return (
     <Navbar
