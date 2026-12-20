@@ -4,6 +4,35 @@
   "resumeHistory": [],
   "projects": [
     {
+      "id": "proj-1797761830840-4706c7",
+      "title": "Yojan Vite Plugin",
+      "description": "Developed **Yojan**, an npm-published Vite plugin that brings file-based routing to modern web applications. It automatically scans source directories and generates route configurations, supporting dynamic routes, route grouping (Next.js-style), and multiple rendering strategies, including SSR, SSG, ISR, and CSR. Designed to simplify routing configuration and provide a flexible, developer-friendly routing solution for React and Vite applications.",
+      "mediaType": "image",
+      "imageKey": "",
+      "imagePath": "portfolio-data/projects/1797761828487-6e16e050-yojan.jpg",
+      "imageSha": "4f9231f4c8c09584c21f17fafca67874f72e80a8",
+      "imageUrl": "",
+      "videoPath": "",
+      "videoSha": null,
+      "videoUrl": "",
+      "videoPlayMode": "loop",
+      "visible": true,
+      "links": [
+        {
+          "type": "npm",
+          "label": "npm",
+          "url": "https://www.npmjs.com/package/yojan"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ShivpujanKr-NITJsr/yojan"
+        }
+      ],
+      "createdAt": "2026-12-20T10:17:10.838Z",
+      "updatedAt": "2026-12-20T10:17:10.838Z"
+    },
+    {
       "id": "proj-1797760149059-cdbf74",
       "title": "Land Registery Hyperledger Fabrics",
       "description": "Built a blockchain-based Land Registry System using **Hyperledger Fabric and Golang** to enable secure, transparent, and tamper-resistant land ownership management. Implemented smart contracts (Go Chaincode), permissioned network architecture, and Fabric Gateway for managing land records and transactions. Integrated CouchDB and relational databases for efficient data management.",
@@ -118,5 +147,5 @@
       "updatedAt": "2026-01-01T00:00:00.000Z"
     }
   ],
-  "updatedAt": "2026-12-20T10:04:54.144Z"
+  "updatedAt": "2026-12-20T10:17:11.283Z"
 }
