@@ -1,5 +1,12 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { Resume as BundledResume } from "../components/assets";
+import { DEFAULT_PROJECTS } from "../data/defaultProjects";
 
 export const DEFAULT_LINKEDIN_URL =
   "https://www.linkedin.com/in/shiv-p-kumar-008003198/";
@@ -8,6 +15,7 @@ const PortfolioConfigContext = createContext({
   linkedinUrl: DEFAULT_LINKEDIN_URL,
   resumeUrl: BundledResume,
   resumeFilename: "Shivpujan_Kumar_Resume.pdf",
+  projects: DEFAULT_PROJECTS,
   loading: false,
   refreshConfig: async () => {},
 });
@@ -17,6 +25,7 @@ export const PortfolioConfigProvider = ({ children }) => {
     linkedinUrl: DEFAULT_LINKEDIN_URL,
     resumeUrl: BundledResume,
     resumeFilename: "Shivpujan_Kumar_Resume.pdf",
+    projects: DEFAULT_PROJECTS,
   });
   const [loading, setLoading] = useState(true);
 
@@ -35,6 +44,7 @@ export const PortfolioConfigProvider = ({ children }) => {
           ? `/api/resume?v=${encodeURIComponent(data.activeResume.id)}`
           : BundledResume,
         resumeFilename: data.activeResume?.filename || "Shivpujan_Kumar_Resume.pdf",
+        projects: Array.isArray(data.projects) ? data.projects : DEFAULT_PROJECTS,
       });
     } catch (_err) {
       // Fall back to default bundled assets when API is unreachable (e.g. plain CRA dev server).

@@ -1,20 +1,185 @@
 .project-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%; /* Ensure the card takes up the full height */
-  }
-  
-  .project-card-view {
-    flex: 1; /* Make the card body expand to fill the remaining space */
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .card-body {
-    flex-grow: 1; /* Make the card body expand to fill the remaining space */
-  }
-  
-  .card-link {
-    margin-top: auto; /* Push the link to the bottom */
-  }
-  
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.project-card-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  flex-grow: 1;
+}
+
+.card-link {
+  margin-top: auto;
+}
+
+.project-links-row {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.project-no-img {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-weight: 600;
+  color: #e4d4f4;
+  background: rgba(199, 112, 240, 0.08);
+  border-bottom: 1px solid rgba(199, 112, 240, 0.2);
+}
+
+.project-media-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0c0513;
+  overflow: hidden;
+  border-radius: 5px 5px 0 0;
+}
+
+.project-card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-video-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.project-video-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: none;
+  background: #0c0513;
+  overflow: hidden;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.project-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(12, 5, 19, 0.42);
+  transition: background 0.2s ease;
+}
+
+.project-video-trigger:hover .project-play-overlay {
+  background: rgba(12, 5, 19, 0.25);
+}
+
+.project-play-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(199, 112, 240, 0.92);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  padding-left: 3px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.project-video-trigger:hover .project-play-circle {
+  transform: scale(1.08);
+}
+
+.project-play-label {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: rgba(12, 5, 19, 0.72);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Video Lightbox Modal */
+.project-video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(8, 3, 14, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.project-video-modal-content {
+  width: 100%;
+  max-width: 900px;
+  background: #140b22;
+  border: 1px solid rgba(199, 112, 240, 0.45);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+}
+
+.project-video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(199, 112, 240, 0.22);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+}
+
+.project-video-modal-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(199, 112, 240, 0.35);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.project-video-modal-close:hover {
+  background: rgba(199, 112, 240, 0.28);
+}
+
+.project-video-modal-body {
+  width: 100%;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+
+.project-modal-video,
+.project-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}

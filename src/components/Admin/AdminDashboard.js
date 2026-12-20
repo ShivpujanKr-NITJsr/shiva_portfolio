@@ -13,6 +13,7 @@ import {
   FaUpload,
 } from "react-icons/fa";
 import { usePortfolioConfig } from "../../context/PortfolioConfigContext";
+import ProjectsManager from "./ProjectsManager";
 import "./admin.css";
 
 const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB
@@ -60,12 +61,13 @@ function AdminDashboard() {
   const [savedLinkedinUrl, setSavedLinkedinUrl] = useState("");
   const [savingLinkedin, setSavingLinkedin] = useState(false);
 
-  // Resume state
+  // Resume & Projects state
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploadingResume, setUploadingResume] = useState(false);
   const [resumeHistory, setResumeHistory] = useState([]);
   const [activeResumeId, setActiveResumeId] = useState(null);
   const [busyResumeId, setBusyResumeId] = useState(null);
+  const [projects, setProjects] = useState([]);
 
   // Feedback banner
   const [feedback, setFeedback] = useState({ type: "", message: "" });
@@ -79,8 +81,17 @@ function AdminDashboard() {
     setSavedLinkedinUrl(data.linkedinUrl || "");
     setResumeHistory(Array.isArray(data.resumeHistory) ? data.resumeHistory : []);
     setActiveResumeId(data.activeResumeId || null);
+    setProjects(Array.isArray(data.projects) ? data.projects : []);
     setStorageConfigured(Boolean(data.storageConfigured));
   }, []);
+
+  const handleProjectsSettingsUpdated = useCallback(
+    async (data) => {
+      applySettings(data);
+      await refreshConfig();
+    },
+    [applySettings, refreshConfig]
+  );
 
   const loadSettings = useCallback(async () => {
     const res = await fetch(`/api/admin/settings?_t=${Date.now()}`, {
@@ -656,6 +667,15 @@ function AdminDashboard() {
             </div>
           )}
         </section>
+
+        {/* Projects Manager Card */}
+        <ProjectsManager
+          projects={projects}
+          storageConfigured={storageConfigured}
+          onSettingsUpdated={handleProjectsSettingsUpdated}
+          onAuthExpired={() => setAuthenticated(false)}
+          showFeedback={showFeedback}
+        />
       </div>
     </div>
   );

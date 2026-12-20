@@ -7,23 +7,8 @@ const {
   uploadResumeFile,
   deleteResumeFile,
   readBinaryBody,
+  formatAdminConfig,
 } = require("../_lib/store");
-
-function formatAdminConfig(config) {
-  return {
-    linkedinUrl: config.linkedinUrl,
-    activeResumeId: config.activeResumeId,
-    updatedAt: config.updatedAt,
-    storageConfigured: isStorageConfigured(),
-    resumeHistory: (config.resumeHistory || []).map((item) => ({
-      id: item.id,
-      filename: item.filename,
-      size: item.size,
-      uploadedAt: item.uploadedAt,
-      isActive: item.id === config.activeResumeId,
-    })),
-  };
-}
 
 async function handler(req, res) {
   const session = requireAuth(req, res);
