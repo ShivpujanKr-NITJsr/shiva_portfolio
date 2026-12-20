@@ -6,7 +6,7 @@
     {
       "id": "proj-1797760149059-cdbf74",
       "title": "Land Registery Hyperledger Fabrics",
-      "description": "Developed a blockchain-based Land Registry Management System using **Hyperledger Fabric, Golang, and React.js** to provide secure, transparent, and tamper-resistant land ownership management. The system uses a permissioned blockchain network where state authorities and land operators participate as separate organizations, ensuring controlled access and reliable transaction processing.\n\nImplemented custom smart contracts (Go Chaincode) to manage land registration, ownership transfers, and land record verification. Integrated **Hyperledger Fabric Gateway** for blockchain interactions, CouchDB as the ledger state database, and separate relational databases for managing application-level data. Designed RESTful backend services with role-based access control to maintain data integrity, traceability, and secure operations across the network.",
+      "description": "Built a blockchain-based Land Registry System using **Hyperledger Fabric and Golang** to enable secure, transparent, and tamper-resistant land ownership management. Implemented smart contracts (Go Chaincode), permissioned network architecture, and Fabric Gateway for managing land records and transactions. Integrated CouchDB and relational databases for efficient data management.",
       "mediaType": "video",
       "imageKey": "",
       "imagePath": "",
@@ -25,7 +25,7 @@
         }
       ],
       "createdAt": "2026-12-20T09:49:09.057Z",
-      "updatedAt": "2026-12-20T09:49:09.057Z"
+      "updatedAt": "2026-12-20T09:52:00.144Z"
     },
     {
       "id": "notes-you-make",
@@ -118,5 +118,5 @@
       "updatedAt": "2026-01-01T00:00:00.000Z"
     }
   ],
-  "updatedAt": "2026-12-20T09:49:09.446Z"
+  "updatedAt": "2026-12-20T09:52:00.237Z"
 }
