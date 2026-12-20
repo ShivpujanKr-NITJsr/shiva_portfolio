@@ -8,6 +8,7 @@ import { SiGmail } from 'react-icons/si';
 import { FaRegAddressCard } from 'react-icons/fa';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { FaGithub } from 'react-icons/fa';
+import { usePortfolioConfig } from '../../context/PortfolioConfigContext';
 
 const SERVICE_ID = 'service_4ubm7dj';
 const TEMPLATE_ID = 'template_x908y14';
@@ -15,6 +16,7 @@ const USER_ID = 'y0k8zAJkZXsUrL0CD';
 
 const Contact = () => {
   const [loading, setLoading] = useState(false);
+  const { linkedinUrl } = usePortfolioConfig();
  
   const handleOnSubmit = (e) => {
     e.preventDefault();
@@ -101,7 +103,7 @@ const Contact = () => {
                     <div className='socil_item_inner d-flex'>
                       <li>
                         <a
-                          href='https://www.linkedin.com/in/shiv-p-kumar-008003198/'
+                          href={linkedinUrl}
                           style={{ color: 'white' }}
                           target='_blank'
                           rel='noopener noreferrer'

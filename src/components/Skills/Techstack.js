@@ -14,70 +14,88 @@ import {
   SiRedis,
   SiFirebase,
   SiNextdotjs,
-  SiSolidity,
   SiPostgresql,
+  SiTypescript,
+  SiNestjs,
+  SiDocker,
+  SiMysql,
+  SiHyperledger,
+  SiSpring,
+  SiSpringboot,
+  SiExpress,
 } from "react-icons/si";
 import { TbBrandGolang } from "react-icons/tb";
-
-import { SiSpring } from "react-icons/si";
-import { SiSpringboot } from "react-icons/si";
-
-import { SiExpress } from "react-icons/si";
 
 import { FaAws } from "react-icons/fa";
 function Techstack() {
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="Go (Golang)">
+        <TbBrandGolang />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Java">
         <DiJava />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="Spring">
         <SiSpring />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="Spring Boot">
         <SiSpringboot />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <CgCPlusPlus />
+      <Col xs={4} md={2} className="tech-icons" title="TypeScript">
+        <SiTypescript />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="JavaScript">
         <DiJavascript1 />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="C++">
+        <CgCPlusPlus />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Node.js">
         <DiNodejs />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="Express.js">
         <SiExpress />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="NestJS">
+        <SiNestjs />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="React / React Native">
         <DiReact />
       </Col>
-      {/* <Col xs={4} md={2} className="tech-icons">
-        <SiSolidity />
-      </Col> */}
-     
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="Next.js">
+        <SiNextdotjs />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Hyperledger Fabric">
+        <SiHyperledger />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="MongoDB">
         <DiMongodb />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiGit />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiFirebase />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <FaAws />
-      </Col>
-      {/* <Col xs={4} md={2} className="tech-icons">
-        <SiRedis />
-      </Col> */}
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="PostgreSQL">
         <SiPostgresql />
       </Col>
-      <Col xs={4} md={2} className="tech-icons">
+      <Col xs={4} md={2} className="tech-icons" title="MySQL">
+        <SiMysql />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Redis">
+        <SiRedis />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Docker">
+        <SiDocker />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="AWS">
+        <FaAws />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Git">
+        <DiGit />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Firebase">
+        <SiFirebase />
+      </Col>
+      <Col xs={4} md={2} className="tech-icons" title="Python">
         <DiPython />
       </Col>
-      
     </Row>
   );
 }

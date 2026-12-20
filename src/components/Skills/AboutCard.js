@@ -11,9 +11,19 @@ function AboutCard() {
             Hi Everyone, I am <span className="purple">Shivpujan Kumar </span>
             from <span className="purple"> Jharkhand, India.</span>
             <br />
-            I am currently employed as a web developer at GBTechServices.
+            I am currently employed as an AI Engineer / Full Stack Developer at{" "}
+            <span className="purple">AnventoLabs (Anvento IT Pvt. Ltd.)</span>.
             <br />
-            I have done B.Tech from <span className="purple">NIT Jamshedpur</span>
+            Previously worked at <span className="purple">GBTech Service</span>{" "}
+            building scalable web &amp; mobile applications in healthcare and
+            enterprise compliance.
+            <br />
+            I have done B.Tech from <span className="purple">NIT Jamshedpur</span>.
+            <br />
+            My core stack spans <span className="purple">Golang</span>,{" "}
+            <span className="purple">MERN Stack</span>,{" "}
+            <span className="purple">Java &amp; Spring Boot</span>, and{" "}
+            <span className="purple">Hyperledger Fabric</span>.
             <br />
             <br />
             Apart from coding, some other activities that I love to do!

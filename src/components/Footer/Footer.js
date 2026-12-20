@@ -4,10 +4,12 @@ import {
   AiFillGithub,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { usePortfolioConfig } from "../../context/PortfolioConfigContext";
 
 function Footer() {
   let date = new Date();
   let year = date.getFullYear();
+  const { linkedinUrl } = usePortfolioConfig();
   return (
     <Container fluid className="footer">
       <Row>
@@ -31,7 +33,7 @@ function Footer() {
             </li>
             <li className="social-icons">
               <a
-                href="https://www.linkedin.com/in/shivpujan-kumar-008003198/"
+                href={linkedinUrl}
                 style={{ color: "white" }}
                 target="_blank" 
                 rel="noopener noreferrer"

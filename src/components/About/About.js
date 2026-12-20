@@ -13,24 +13,26 @@ const About = () => {
               About <span className="purple"> MYSELF </span> 
             </h1>
             <p className="home-about-body">
-              I love to explore new technologies, which fills me with excitement and ignites my passion for discovering the latest advancement.
+              I am a Software Engineer with experience in building scalable
+              backend systems, full-stack applications, and distributed software
+              solutions.
               <br />
-              <br />Embark on a transformative journey with me, your dedicated 
+              <br />
+              My technical expertise spans{" "}
               <i>
-                <b className="purple"> full-stack web and Android app developer. </b>
-              </i>
-              <br />
-              <br />
-              I specialize in turning visionary concepts into high-performance, cross-platform wonders.&nbsp;
-              <i>
-                <b className="purple">From web brilliance to Android mastery ,</b> let's craft a digital masterpiece that resonates and captivates.{" "}
                 <b className="purple">
-                  Your vision,
+                  Golang, MERN Stack, Java, Spring Boot, and Hyperledger Fabric
                 </b>
               </i>
-              &nbsp; 
+              , along with NestJS, Next.js, TypeScript, React Native, AWS, and
+              Android development.
+              <br />
+              <br />
+              I enjoy solving complex engineering challenges, exploring system
+              internals, and building reliable, maintainable, high-performance
+              software.&nbsp;
               <i>
-                <b className="purple">my code—let's make magic happen! 🌐📱✨</b>
+                <b className="purple">Your vision, my code—let's build something impactful!</b>
               </i>
             </p>
           </Col>

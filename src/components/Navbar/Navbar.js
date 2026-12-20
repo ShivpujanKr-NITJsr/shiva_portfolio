@@ -8,7 +8,7 @@ import { ImBlog } from "react-icons/im";
 import { FaBriefcase, FaUser } from 'react-icons/fa'; // Importing icons from Font Awesome
 import { FaCode, FaFileAlt, FaEnvelope } from 'react-icons/fa';
 
-import { Resume } from "../assets";
+import { usePortfolioConfig } from "../../context/PortfolioConfigContext";
 import Logo from "../SKLogo/logo";
 
 import "./navbar.css"
@@ -19,14 +19,15 @@ import { svgDataUrl } from "../SKLogo/logoImg";
 function NavBar() {
   const [expand, setExpand] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { resumeUrl, resumeFilename } = usePortfolioConfig();
 
   const handleDownloadResume = () => {
-     const fileName = 'resume.pdf';
-  const fileUrl = Resume;
-  const link = document.createElement('a');
-  link.href = fileUrl;
-  link.download = fileName;
-  link.click();
+    const link = document.createElement('a');
+    link.href = resumeUrl;
+    link.download = resumeFilename || 'resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   };
 
   const scrollToSection = (id) => {

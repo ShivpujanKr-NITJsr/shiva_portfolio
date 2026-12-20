@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Preloader from "../src/components/Pre";
 import Navbar from "./components/Navbar/Navbar";
 import Home from "./components/Home/Home";
@@ -14,9 +14,10 @@ import Works from "./components/Work/Works";
 import IntroAbout from "./components/Skills/IntroAbout";
 import About from "./components/About/About";
 import Contact from "./components/Contacts/Contact";
-import Test from "./components/Footer/Test";
+import AdminDashboard from "./components/Admin/AdminDashboard";
+import { PortfolioConfigProvider } from "./context/PortfolioConfigContext";
 
-function App() {
+function PortfolioPage() {
   const [load, setLoad] = useState(true);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ function App() {
   }, []);
 
   return (
-    <Router>
+    <>
       <Preloader load={load} />
       <div className={`App ${load ? "no-scroll" : "scroll"}`}>
         <Navbar />
@@ -38,13 +39,25 @@ function App() {
         <Works />
         <IntroAbout />
         {/* <About /> */}
-        
         <Projects />
         <Contact />
         {/* <Footer /> */}
-        {/* <Test /> */}
       </div>
-    </Router>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <PortfolioConfigProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<PortfolioPage />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Router>
+    </PortfolioConfigProvider>
   );
 }
 

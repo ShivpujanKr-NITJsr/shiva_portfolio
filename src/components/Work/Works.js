@@ -10,7 +10,7 @@ import "./works.css";
 const Works = () => {
   return (
     <div className="works-container" id="works-container">
-      <h2 className="main-heading">Shorts of <strng className="purple">-My Journey</strng></h2>
+      <h2 className="main-heading">Shorts of <strong className="purple">-My Journey</strong></h2>
       <VerticalTimeline>
         <VerticalTimelineElement
           className="vertical-timeline-element--work"
@@ -111,14 +111,94 @@ const Works = () => {
           className="vertical-timeline-element--work"
           contentStyle={{ background: "rgb(13 1 20)", color: "#fff" }}
           contentArrowStyle={{ borderRight: "10px solid  rgb(13 1 20)" }}
-          date="December 2023 - Present"
+          date="December 2023 - March 2026"
           iconStyle={{ background: "rgb(13 1 20)", color: "#fff" }}
           icon={<FaBriefcase />}
         >
-          <h3 className="vertical-timeline-element-title"> Web Developer at GBTech Service</h3>
+          <h3 className="vertical-timeline-element-title">
+            MERN Stack / Full Stack Developer at GBTECH SERVICE
+          </h3>
+          <h4 className="vertical-timeline-element-subtitle work-subtitle">
+            Kolkata, India
+          </h4>
           <p>
-            Currently, I am working as a web developer at GBTech Service,
-            where I am acting as a full stack developer.
+            Worked as a Full Stack Developer delivering scalable web and mobile
+            applications across enterprise healthcare and compliance portals.
+          </p>
+          <ul className="work-project-list">
+            <li>
+              <span className="work-project-title">
+                NexCaliber Portal (Admin &amp; Member Portal, NexCaliber Web — TypeScript, NestJS):
+              </span>{" "}
+              Developed and integrated backend report generation features, designed
+              UI for reports in the admin portal, implemented APIs across the
+              system, solved compliance challenges with data masking, and led
+              bug-fixing efforts to improve performance and stability.
+            </li>
+            <li>
+              <span className="work-project-title">
+                NexCal Enrollment Microsite &amp; IDR NexCaliber Portal (TypeScript):
+              </span>{" "}
+              Implemented an advanced PDF viewer with interactive tools and
+              engineered filters with union/intersection logic to optimize data
+              retrieval and user experience.
+            </li>
+            <li>
+              <span className="work-project-title">ENTIRA Clinic Frontend:</span>{" "}
+              Contributed to UI development and added new features.
+            </li>
+            <li>
+              <span className="work-project-title">
+                Mobile Application | Senior React Native Developer | Healthcare Domain:
+              </span>{" "}
+              2+ years of hands-on experience building cross-platform healthcare
+              apps using React Hooks, Redux/Context API, modular architecture,
+              REST APIs, real-time data, secure authentication, performance
+              optimization, HIPAA-compliant practices, and cross-team
+              collaboration with backend, QA, and product teams.
+            </li>
+          </ul>
+        </VerticalTimelineElement>
+
+        <VerticalTimelineElement
+          className="vertical-timeline-element--work"
+          contentStyle={{ background: "rgb(13 1 20)", color: "#fff" }}
+          contentArrowStyle={{ borderRight: "10px solid  rgb(13 1 20)" }}
+          date="April 2026 - Present"
+          iconStyle={{ background: "rgb(13 1 20)", color: "#fff" }}
+          icon={<FaBriefcase />}
+        >
+          <h3 className="vertical-timeline-element-title">
+            AI Engineer / Full Stack &amp; Golang Developer at AnventoLabs
+          </h3>
+          <h4 className="vertical-timeline-element-subtitle work-subtitle">
+            Anvento IT Pvt. Ltd. | Mohali, Chandigarh, India
+          </h4>
+          <p>
+            Working on production full-stack applications and backend
+            integrations for <span className="work-project-title">GameLiftMedia — AdOps</span>.
+          </p>
+          <ul className="work-project-list">
+            <li>
+              Building modular frontend features using React Hooks, Functional
+              Components, and Redux/Context API.
+            </li>
+            <li>
+              Integrating REST APIs and real-time data alongside Python and AWS
+              Lambda services.
+            </li>
+            <li>
+              Focusing on performance optimization, debugging, and complex UI/UX
+              workflows.
+            </li>
+            <li>
+              Collaborating closely with backend, QA, and product teams to
+              deliver reliable production releases.
+            </li>
+          </ul>
+          <p className="work-wip-note">
+            Ongoing focus (work in progress): Golang backend development, REST
+            APIs, and Hyperledger Fabric (Go Chaincode, Fabric Gateway).
           </p>
         </VerticalTimelineElement>
       </VerticalTimeline>

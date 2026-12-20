@@ -1,6 +1,42 @@
 .main-heading {
-    text-align: center;
-  }
-  .vertical-timeline-element::before {
-    border-left-width: 60px; /* Adjust the width as needed */
-  }
+  text-align: center;
+}
+
+.vertical-timeline-element::before {
+  border-left-width: 60px; /* Adjust the width as needed */
+}
+
+.work-subtitle {
+  color: #c9b8da;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.work-project-list {
+  margin-top: 12px;
+  padding-left: 18px;
+  text-align: left;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.work-project-list li {
+  margin-bottom: 10px;
+}
+
+.work-project-title {
+  color: #e4d4f4;
+  font-weight: 600;
+}
+
+.work-wip-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(199, 112, 240, 0.28);
+  font-size: 0.82rem !important;
+  color: rgba(255, 255, 255, 0.62);
+  font-style: italic;
+  text-align: left;
+  line-height: 1.45;
+}
