@@ -172,6 +172,48 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  res.setHeader("Allow", "POST, PUT, DELETE");
+  // PATCH /api/admin/projects -> reorder projects
+  if (req.method === "PATCH") {
+    try {
+      const body = await readJsonBody(req);
+      const orderedIds = Array.isArray(body.orderedIds) ? body.orderedIds : null;
+      if (!orderedIds || !orderedIds.length) {
+        return res.status(400).json({ error: "orderedIds array is required." });
+      }
+
+      const current = await getConfig();
+      const existingProjects = Array.isArray(current.projects)
+        ? current.projects
+        : [];
+      const byId = new Map(existingProjects.map((p) => [p.id, p]));
+      const reordered = [];
+      const seen = new Set();
+
+      for (const rawId of orderedIds) {
+        const id = String(rawId || "").trim();
+        if (id && byId.has(id) && !seen.has(id)) {
+          reordered.push(byId.get(id));
+          seen.add(id);
+        }
+      }
+      for (const project of existingProjects) {
+        if (!seen.has(project.id)) {
+          reordered.push(project);
+        }
+      }
+
+      const saved = await saveConfig({
+        ...current,
+        projects: reordered,
+      });
+
+      return res.status(200).json(formatAdminConfig(saved));
+    } catch (err) {
+      console.error("PATCH /api/admin/projects error:", err);
+      return res.status(500).json({ error: "Failed to reorder projects." });
+    }
+  }
+
+  res.setHeader("Allow", "POST, PUT, PATCH, DELETE");
   return res.status(405).json({ error: "Method not allowed." });
 };

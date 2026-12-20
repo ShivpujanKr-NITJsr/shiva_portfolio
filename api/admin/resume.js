@@ -7,6 +7,8 @@ const {
   uploadResumeFile,
   deleteResumeFile,
   readBinaryBody,
+  readJsonBody,
+  streamPdfFromStore,
   formatAdminConfig,
 } = require("../_lib/store");
 
@@ -16,6 +18,28 @@ async function handler(req, res) {
 
   res.setHeader("Cache-Control", "no-store");
 
+  // GET /api/admin/resume?id=... -> download specific resume from history
+  if (req.method === "GET") {
+    try {
+      const targetId = String(req.query?.id || "").trim();
+      if (!targetId) {
+        return res.status(400).json({ error: "Resume ID is required." });
+      }
+      const config = await getConfig();
+      const target = (config.resumeHistory || []).find(
+        (item) => item.id === targetId
+      );
+      if (!target) {
+        return res.status(404).json({ error: "Resume not found in history." });
+      }
+      await streamPdfFromStore(res, target, { disposition: "attachment" });
+      return;
+    } catch (err) {
+      console.error("GET /api/admin/resume error:", err);
+      return res.status(500).json({ error: "Failed to download resume." });
+    }
+  }
+
   if (!isStorageConfigured()) {
     return res.status(503).json({
       error:
@@ -23,10 +47,43 @@ async function handler(req, res) {
     });
   }
 
+  // PUT /api/admin/resume -> activate an existing resume from history
+  if (req.method === "PUT") {
+    try {
+      const body = await readJsonBody(req);
+      const targetId = String(body.id || "").trim();
+      if (!targetId) {
+        return res.status(400).json({ error: "Resume ID is required." });
+      }
+      const current = await getConfig();
+      const target = (current.resumeHistory || []).find(
+        (item) => item.id === targetId
+      );
+      if (!target) {
+        return res.status(404).json({ error: "Resume not found in history." });
+      }
+      const saved = await saveConfig({
+        ...current,
+        activeResumeId: target.id,
+      });
+      return res.status(200).json(formatAdminConfig(saved));
+    } catch (err) {
+      console.error("PUT /api/admin/resume error:", err);
+      return res.status(500).json({ error: "Failed to set active resume." });
+    }
+  }
+
+  // POST /api/admin/resume -> upload a new PDF resume
   if (req.method === "POST") {
     try {
-      const contentType = String(req.headers["content-type"] || "").toLowerCase();
-      if (contentType && !contentType.includes("application/pdf") && !contentType.includes("application/octet-stream")) {
+      const contentType = String(
+        req.headers["content-type"] || ""
+      ).toLowerCase();
+      if (
+        contentType &&
+        !contentType.includes("application/pdf") &&
+        !contentType.includes("application/octet-stream")
+      ) {
         return res.status(400).json({ error: "Only PDF files are allowed." });
       }
 
@@ -77,6 +134,7 @@ async function handler(req, res) {
     }
   }
 
+  // DELETE /api/admin/resume?id=... -> delete resume from history & GitHub
   if (req.method === "DELETE") {
     try {
       const targetId = String(req.query?.id || "").trim();
@@ -91,7 +149,9 @@ async function handler(req, res) {
         return res.status(404).json({ error: "Resume not found in history." });
       }
 
-      const nextHistory = existingHistory.filter((item) => item.id !== targetId);
+      const nextHistory = existingHistory.filter(
+        (item) => item.id !== targetId
+      );
       const nextActiveId =
         current.activeResumeId === targetId
           ? nextHistory[0]?.id || null
@@ -116,7 +176,7 @@ async function handler(req, res) {
     }
   }
 
-  res.setHeader("Allow", "POST, DELETE");
+  res.setHeader("Allow", "GET, POST, PUT, DELETE");
   return res.status(405).json({ error: "Method not allowed." });
 }
 

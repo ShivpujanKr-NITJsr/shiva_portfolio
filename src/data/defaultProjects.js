@@ -122,7 +122,7 @@ export const DEFAULT_PROJECTS = [
 export function resolveProjectImageSrc(project) {
   if (!project) return "";
   if (project.imagePath) {
-    return `/api/project-image?id=${encodeURIComponent(project.id)}${
+    return `/api/project-media?kind=image&id=${encodeURIComponent(project.id)}${
       project.updatedAt ? `&v=${encodeURIComponent(project.updatedAt)}` : ""
     }`;
   }
@@ -138,7 +138,7 @@ export function resolveProjectImageSrc(project) {
 export function resolveProjectVideoSrc(project) {
   if (!project) return "";
   if (project.videoPath) {
-    return `/api/project-video?id=${encodeURIComponent(project.id)}${
+    return `/api/project-media?kind=video&id=${encodeURIComponent(project.id)}${
       project.updatedAt ? `&v=${encodeURIComponent(project.updatedAt)}` : ""
     }`;
   }

@@ -113,7 +113,7 @@ function AdminDashboard() {
     let cancelled = false;
     async function checkSession() {
       try {
-        const res = await fetch(`/api/admin/me?_t=${Date.now()}`, {
+        const res = await fetch(`/api/admin/auth?_t=${Date.now()}`, {
           credentials: "same-origin",
           cache: "no-store",
         });
@@ -149,11 +149,12 @@ function AdminDashboard() {
     setLoginError("");
     setLoginLoading(true);
     try {
-      const res = await fetch("/api/admin/login", {
+      const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         body: JSON.stringify({
+          action: "login",
           email: loginEmail.trim(),
           password: loginPassword,
         }),
@@ -177,9 +178,11 @@ function AdminDashboard() {
 
   const handleLogout = async () => {
     try {
-      await fetch("/api/admin/logout", {
+      await fetch("/api/admin/auth", {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
+        body: JSON.stringify({ action: "logout" }),
       });
     } finally {
       setAuthenticated(false);
@@ -294,8 +297,8 @@ function AdminDashboard() {
     showFeedback("", "");
     setBusyResumeId(item.id);
     try {
-      const res = await fetch("/api/admin/resume-activate", {
-        method: "POST",
+      const res = await fetch("/api/admin/resume", {
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         body: JSON.stringify({ id: item.id }),
@@ -633,7 +636,7 @@ function AdminDashboard() {
 
                     <div className="admin-btn-group">
                       <a
-                        href={`/api/admin/resume-download?id=${encodeURIComponent(
+                        href={`/api/admin/resume?id=${encodeURIComponent(
                           item.id
                         )}`}
                         className="admin-btn-secondary"

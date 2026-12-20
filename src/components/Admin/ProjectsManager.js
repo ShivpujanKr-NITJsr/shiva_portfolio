@@ -290,7 +290,7 @@ function ProjectsManager({
 
       if (form.mediaMode === "upload") {
         if (imageFile) {
-          const uploadRes = await fetch("/api/admin/project-image", {
+          const uploadRes = await fetch("/api/admin/project-media?kind=image", {
             method: "POST",
             credentials: "same-origin",
             headers: {
@@ -321,7 +321,7 @@ function ProjectsManager({
       } else if (form.mediaMode === "video-upload") {
         finalMediaType = "video";
         if (videoFile) {
-          const uploadRes = await fetch("/api/admin/project-video", {
+          const uploadRes = await fetch("/api/admin/project-media?kind=video", {
             method: "POST",
             credentials: "same-origin",
             headers: {
@@ -418,8 +418,8 @@ function ProjectsManager({
     showFeedback("", "");
     setSavingOrder(true);
     try {
-      const res = await fetch("/api/admin/projects-reorder", {
-        method: "POST",
+      const res = await fetch("/api/admin/projects", {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         body: JSON.stringify({
