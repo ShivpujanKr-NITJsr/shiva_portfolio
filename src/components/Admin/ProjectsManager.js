@@ -29,6 +29,12 @@ import {
 
 const MAX_MEDIA_BYTES = 4 * 1024 * 1024; // 4 MB
 
+function formatFileSize(bytes) {
+  if (!bytes || bytes <= 0) return "0 KB";
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 function createEmptyLink(type = "github") {
   const option = LINK_TYPE_OPTIONS.find((o) => o.value === type);
   return {
@@ -85,6 +91,8 @@ function ProjectsManager({
   const formRef = useRef(null);
   const imageInputRef = useRef(null);
   const videoInputRef = useRef(null);
+  const imagePreviewRef = useRef("");
+  const videoPreviewRef = useRef("");
 
   const [orderedProjects, setOrderedProjects] = useState(projects);
   const [orderDirty, setOrderDirty] = useState(false);
@@ -96,6 +104,7 @@ function ProjectsManager({
   const [imagePreview, setImagePreview] = useState("");
   const [videoFile, setVideoFile] = useState(null);
   const [videoPreview, setVideoPreview] = useState("");
+  const [mediaError, setMediaError] = useState("");
   const [savingProject, setSavingProject] = useState(false);
   const [busyProjectId, setBusyProjectId] = useState(null);
 
@@ -105,27 +114,37 @@ function ProjectsManager({
   }, [projects]);
 
   useEffect(() => {
+    imagePreviewRef.current = imagePreview;
+  }, [imagePreview]);
+
+  useEffect(() => {
+    videoPreviewRef.current = videoPreview;
+  }, [videoPreview]);
+
+  // Only revoke blob URLs when component unmounts (not on every preview state update).
+  useEffect(() => {
     return () => {
-      if (imagePreview && imagePreview.startsWith("blob:")) {
-        URL.revokeObjectURL(imagePreview);
+      if (imagePreviewRef.current?.startsWith("blob:")) {
+        URL.revokeObjectURL(imagePreviewRef.current);
       }
-      if (videoPreview && videoPreview.startsWith("blob:")) {
-        URL.revokeObjectURL(videoPreview);
+      if (videoPreviewRef.current?.startsWith("blob:")) {
+        URL.revokeObjectURL(videoPreviewRef.current);
       }
     };
-  }, [imagePreview, videoPreview]);
+  }, []);
 
   const clearPreviews = () => {
-    if (imagePreview && imagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(imagePreview);
+    if (imagePreviewRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(imagePreviewRef.current);
     }
-    if (videoPreview && videoPreview.startsWith("blob:")) {
-      URL.revokeObjectURL(videoPreview);
+    if (videoPreviewRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(videoPreviewRef.current);
     }
     setImagePreview("");
     setVideoPreview("");
     setImageFile(null);
     setVideoFile(null);
+    setMediaError("");
     if (imageInputRef.current) imageInputRef.current.value = "";
     if (videoInputRef.current) videoInputRef.current.value = "";
   };
@@ -192,22 +211,27 @@ function ProjectsManager({
 
   const handleImageFileSelect = (e) => {
     const file = e.target.files?.[0];
+    setMediaError("");
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      showFeedback(
-        "error",
-        "Please select a valid image file (PNG, JPG, GIF, or WebP)."
-      );
+      const msg =
+        "Please select a valid image file (PNG, JPG, GIF, or WebP).";
+      setMediaError(msg);
+      showFeedback("error", msg);
       e.target.value = "";
       return;
     }
     if (file.size > MAX_MEDIA_BYTES) {
-      showFeedback("error", "Project image must be 4 MB or smaller.");
+      const msg = `Selected image is ${formatFileSize(
+        file.size
+      )}. Direct upload limit on Vercel is 4 MB — compress it or use "Image URL".`;
+      setMediaError(msg);
+      showFeedback("error", msg);
       e.target.value = "";
       return;
     }
-    if (imagePreview && imagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(imagePreview);
+    if (imagePreviewRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(imagePreviewRef.current);
     }
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
@@ -215,6 +239,7 @@ function ProjectsManager({
 
   const handleVideoFileSelect = (e) => {
     const file = e.target.files?.[0];
+    setMediaError("");
     if (!file) return;
     const isVideoType =
       file.type === "video/mp4" ||
@@ -222,20 +247,23 @@ function ProjectsManager({
       file.type === "video/quicktime" ||
       /\.(mp4|webm|mov)$/i.test(file.name);
     if (!isVideoType) {
-      showFeedback("error", "Please select an MP4, WebM, or MOV video file.");
+      const msg = `Unsupported file "${file.name}". Please select an MP4, WebM, or MOV video file.`;
+      setMediaError(msg);
+      showFeedback("error", msg);
       e.target.value = "";
       return;
     }
     if (file.size > MAX_MEDIA_BYTES) {
-      showFeedback(
-        "error",
-        "Uploaded video must be 4 MB or smaller. Use 'Video URL' for larger videos (e.g. YouTube, Vimeo, Cloudinary, or S3)."
-      );
+      const msg = `Selected video "${file.name}" is ${formatFileSize(
+        file.size
+      )}, which exceeds Vercel's 4 MB direct upload limit. Please compress it under 4 MB OR switch to "Video URL" (YouTube, Vimeo, Cloudinary, or direct .mp4 link) — no size limit there!`;
+      setMediaError(msg);
+      showFeedback("error", msg);
       e.target.value = "";
       return;
     }
-    if (videoPreview && videoPreview.startsWith("blob:")) {
-      URL.revokeObjectURL(videoPreview);
+    if (videoPreviewRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(videoPreviewRef.current);
     }
     setVideoFile(file);
     setVideoPreview(URL.createObjectURL(file));
@@ -274,9 +302,24 @@ function ProjectsManager({
     }));
   };
 
+  const readResponseJson = async (res) => {
+    const text = await res.text();
+    try {
+      return text ? JSON.parse(text) : {};
+    } catch (_err) {
+      return {
+        error:
+          res.status === 413
+            ? "File is too large for Vercel's 4.5 MB limit. Compress it under 4 MB or use a Video/Image URL."
+            : text.slice(0, 180) || `Server error (${res.status})`,
+      };
+    }
+  };
+
   const handleSaveProject = async (e) => {
     e.preventDefault();
     showFeedback("", "");
+    setMediaError("");
     setSavingProject(true);
     try {
       let finalMediaType = "image";
@@ -303,9 +346,11 @@ function ProjectsManager({
             onAuthExpired();
             return;
           }
-          const uploadData = await uploadRes.json();
+          const uploadData = await readResponseJson(uploadRes);
           if (!uploadRes.ok) {
-            showFeedback("error", uploadData.error || "Failed to upload project image.");
+            const msg = uploadData.error || "Failed to upload project image.";
+            setMediaError(msg);
+            showFeedback("error", msg);
             return;
           }
           finalImagePath = uploadData.imagePath;
@@ -334,9 +379,11 @@ function ProjectsManager({
             onAuthExpired();
             return;
           }
-          const uploadData = await uploadRes.json();
+          const uploadData = await readResponseJson(uploadRes);
           if (!uploadRes.ok) {
-            showFeedback("error", uploadData.error || "Failed to upload project video.");
+            const msg = uploadData.error || "Failed to upload project video.";
+            setMediaError(msg);
+            showFeedback("error", msg);
             return;
           }
           finalVideoPath = uploadData.videoPath;
@@ -663,7 +710,10 @@ function ProjectsManager({
                   className={`admin-tab-btn ${
                     form.mediaMode === opt.id ? "is-selected" : ""
                   }`}
-                  onClick={() => setForm((p) => ({ ...p, mediaMode: opt.id }))}
+                  onClick={() => {
+                    setMediaError("");
+                    setForm((p) => ({ ...p, mediaMode: opt.id }));
+                  }}
                 >
                   {opt.label}
                 </button>
@@ -680,9 +730,12 @@ function ProjectsManager({
                   onChange={handleImageFileSelect}
                 />
                 {imageFile && (
-                  <div className="admin-file-meta">
-                    <FaUpload style={{ marginRight: 5 }} /> Ready to upload:{" "}
-                    <strong>{imageFile.name}</strong>
+                  <div className="admin-alert admin-alert-success" style={{ marginTop: 10, marginBottom: 0 }}>
+                    <FaUpload style={{ marginRight: 6 }} />
+                    Image selected: <strong>{imageFile.name}</strong> (
+                    {formatFileSize(imageFile.size)}). Click{" "}
+                    <strong>{form.id ? "Save Changes" : "Add Project"}</strong>{" "}
+                    below to upload and save it live!
                   </div>
                 )}
                 {!imageFile && form.imagePath && (
@@ -738,9 +791,12 @@ function ProjectsManager({
                   <strong>Video URL</strong> (direct MP4/WebM link, YouTube, or Vimeo).
                 </div>
                 {videoFile && (
-                  <div className="admin-file-meta">
-                    <FaUpload style={{ marginRight: 5 }} /> Ready to upload:{" "}
-                    <strong>{videoFile.name}</strong>
+                  <div className="admin-alert admin-alert-success" style={{ marginTop: 10, marginBottom: 0 }}>
+                    <FaUpload style={{ marginRight: 6 }} />
+                    Video selected: <strong>{videoFile.name}</strong> (
+                    {formatFileSize(videoFile.size)}). Click{" "}
+                    <strong>{form.id ? "Save Changes" : "Add Project"}</strong>{" "}
+                    below to upload and save it live!
                   </div>
                 )}
                 {!videoFile && form.videoPath && (
@@ -748,6 +804,15 @@ function ProjectsManager({
                     Keeping existing uploaded video: {form.videoPath}
                   </div>
                 )}
+              </div>
+            )}
+
+            {mediaError && (
+              <div
+                className="admin-alert admin-alert-error"
+                style={{ marginTop: 10, marginBottom: 0 }}
+              >
+                {mediaError}
               </div>
             )}
 
@@ -818,6 +883,7 @@ function ProjectsManager({
                   )
                 ) : (
                   <video
+                    key={effectiveVideoPreview}
                     src={effectiveVideoPreview}
                     muted={form.videoPlayMode === "loop"}
                     loop={form.videoPlayMode === "loop"}
