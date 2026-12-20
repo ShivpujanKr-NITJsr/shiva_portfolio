@@ -2,5 +2,121 @@
   "linkedinUrl": "https://www.linkedin.com/in/shiv-p-kumar-008003198/",
   "activeResumeId": null,
   "resumeHistory": [],
-  "updatedAt": null
+  "projects": [
+    {
+      "id": "proj-1797760149059-cdbf74",
+      "title": "Land Registery Hyperledger Fabrics",
+      "description": "Developed a blockchain-based Land Registry Management System using **Hyperledger Fabric, Golang, and React.js** to provide secure, transparent, and tamper-resistant land ownership management. The system uses a permissioned blockchain network where state authorities and land operators participate as separate organizations, ensuring controlled access and reliable transaction processing.\n\nImplemented custom smart contracts (Go Chaincode) to manage land registration, ownership transfers, and land record verification. Integrated **Hyperledger Fabric Gateway** for blockchain interactions, CouchDB as the ledger state database, and separate relational databases for managing application-level data. Designed RESTful backend services with role-based access control to maintain data integrity, traceability, and secure operations across the network.",
+      "mediaType": "video",
+      "imageKey": "",
+      "imagePath": "",
+      "imageSha": null,
+      "imageUrl": "",
+      "videoPath": "",
+      "videoSha": null,
+      "videoUrl": "",
+      "videoPlayMode": "loop",
+      "visible": true,
+      "links": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ShivpujanKr-NITJsr/land_registery_hlf.git"
+        }
+      ],
+      "createdAt": "2026-12-20T09:49:09.057Z",
+      "updatedAt": "2026-12-20T09:49:09.057Z"
+    },
+    {
+      "id": "notes-you-make",
+      "title": "Notes You Make App",
+      "description": "work below android 10 version,The Notes You Make app is an Android application designed for note-taking, organizing notes into folders, and creating drawings. It provides a user-friendly interface with features such as saving, reading mode, options menu, and folder creation. Users can also draw and paint within the app, and there is a settings menu for sorting, drawing, and other configurations. Additionally, the app supports a floating window with functions for adjusting opacity, taking screenshots, and creating new folders.",
+      "imageKey": "nymss",
+      "imagePath": "",
+      "imageUrl": "",
+      "visible": true,
+      "links": [
+        {
+          "type": "playstore",
+          "label": "PlayStore Link",
+          "url": "https://play.google.com/store/apps/details?id=com.spnkowncomp.notesyoumake&pcampaignid=web_share"
+        }
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "group-chat-app",
+      "title": "GROUP CHAT APP (Backend Preferences)",
+      "description": "The Group Chat app is a web-based platform for real-time communication with authentication and group management capabilities. It allows users to create and join chat rooms, send messages, and receive notifications. The app is built using Node.js with Express.js for the backend, utilizing technologies such as Bcrypt for password encryption, JSONWebToken for authentication, and WebSocket for real-time chat functionality. It also includes features for multimedia sharing, user group creation, and admin controls.",
+      "imageKey": "groupchatss",
+      "imagePath": "",
+      "imageUrl": "",
+      "visible": true,
+      "links": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ShivpujanKr-NITJsr/GroupChatApp"
+        }
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "expense-tracker-app",
+      "title": "EXPENSE TRACKER APP (Backend Preferences)",
+      "description": "The Expense Tracker app is a web application for managing personal expenses with premium features. It allows users to track their expenses, categorize them, and view spending trends. Premium users have access to additional features such as leaderboards, advanced analytics, and expense history tracking. The app is built using Node.js with Express.js for the backend and MongoDB for data storage. It includes authentication features, password encryption, and integration with payment gateways for premium subscriptions.",
+      "imageKey": "expensetrackerss",
+      "imagePath": "",
+      "imageUrl": "",
+      "visible": true,
+      "links": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ShivpujanKr-NITJsr/NoSqlExpenseTrackerApp"
+        }
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "shirt-shop-order-app",
+      "title": "SHIRT SHOP ORDER APP (REACT-APP)",
+      "description": "The Shirt Shop Order app is a React-based web application for managing orders in a shirt shop. It allows users to browse available shirt designs, select sizes and quantities, and place orders. The app includes features such as user authentication, order tracking, and inventory management. It is built using React.js for the frontend and CSS for styling. The app provides a user-friendly interface with intuitive navigation and responsive design.",
+      "imageKey": "reacttshirtss",
+      "imagePath": "",
+      "imageUrl": "",
+      "visible": true,
+      "links": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ShivpujanKr-NITJsr/React-Shirt-Shop-order-App"
+        }
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "spring-boot-rest-api",
+      "title": "Rest Api Using Spring Boot Jpa Mysql",
+      "description": "A showcase of learning achievements (Tested by Postman), RestApiUsingSpringBootJpaMysql demonstrates mastery in developing RESTful APIs using Spring Boot, JPA, and MySQL. Explore the codebase to witness a learner's journey towards becoming a proficient backend developer.",
+      "imageKey": "springapiss",
+      "imagePath": "",
+      "imageUrl": "",
+      "visible": true,
+      "links": [
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/ShivpujanKr-NITJsr/RestApiUsingSpringBootJpaMysql"
+        }
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "updatedAt": "2026-12-20T09:49:09.446Z"
 }
